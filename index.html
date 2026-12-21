@@ -15,7 +15,19 @@ let x,y,z,u,v,w,spin,t,phase,drag,score=0,n=0,points,delay,best=0
 try{best=+localStorage.skeeBest||0}catch{}
 function ready(){stall=x=y=z=spin=t=0;phase='ready';drag=null}
 ready()
-function finish(p){phase='result';points=p;score+=p;n++;delay=.86;if(score>best){best=score;try{localStorage.skeeBest=score}catch{}}}
+let panel='home',active=false,hits=0,jacks=0,db={list:[],rounds:0,sum:0,hits:0,jacks:0},saved=true
+try{db=JSON.parse(localStorage.skee04||'null')||db}catch{saved=false}
+function record(p){
+if(p)hits++
+if(p===100)jacks++
+if(n!==9)return
+db.rounds++;db.sum+=score;db.hits+=hits;db.jacks+=jacks
+db.list.push({score,date:new Date().toLocaleDateString('nl-NL'),hits})
+db.list.sort((a,b)=>b.score-a.score);db.list.length=Math.min(10,db.list.length)
+try{localStorage.skee04=JSON.stringify(db)}catch{saved=false}
+}
+function start(){score=n=hits=jacks=0;ready();active=true;panel=''}
+function finish(p){phase='result';points=p;score+=p;n++;record(p);delay=.86;if(score>best){best=score;try{localStorage.skeeBest=score}catch{}}}
 function floor(d){return d<L?.76*Math.max(0,d-L+28)**2/56:10.64+S*(d-L)}
 function step(h){
 if(phase==='sink'){fall.time+=h;if(fall.time>=.44)finish(fall.hole[3]);return}
@@ -68,7 +80,14 @@ spin+=(y-old)/R
 function pos(e){let b=c.getBoundingClientRect();return [(e.clientX-b.left)*390/b.width,(e.clientY-b.top)*800/b.height,e.timeStamp]}
 c.onpointerdown=e=>{
 let [a,b,time]=pos(e)
-if(phase==='end'){score=n=0;ready();return}
+if(panel){
+if(Math.abs(a-195)>139)return
+if(panel==='stats'){if(b>634&&b<702)panel='home';return}
+if(b>=407&&b<=467){if(active&&phase!=='end')panel='';else start()}
+if(b>=486&&b<=546)panel='stats'
+return}
+if(b<88&&a<74){drag=null;panel='home';return}
+if(phase==='end'){start();return}
 if(phase!=='ready'||drag||Math.hypot(a-195,b-688)>65)return
 c.setPointerCapture(e.pointerId);drag={id:e.pointerId,a,b,time,dx:0,dy:0}}
 function aim(e){if(!drag||drag.id!==e.pointerId)return
@@ -96,9 +115,9 @@ const pi=Math.PI
 function box(a,b,w,h,r,col){g.fillStyle=col;g.beginPath();g.roundRect(a,b,w,h,r);g.fill()}
 function glow(a,b,r,col){let f=g.createRadialGradient(a,b,0,a,b,r);f.addColorStop(0,col);f.addColorStop(1,col.slice(0,7)+'00');oval(a,b,r,r,f)}
 function bulb(a,b,r,i){
-let on=phase==='result'&&points||((Math.floor(performance.now()/135)+i)%7<3),col=i%2?'#ffbf35':'#40fff6'
+let on=phase==='result'&&points||((Math.floor(performance.now()/135)+i)%7<3),col=i%2?'#ffbf35':'#ffe5a0'
 oval(a,b+1,r+2,r+2,'#531335');oval(a,b,r+1,r+1,'#ffecb3')
-oval(a,b,r,r,on?col:'#c35365')
+oval(a,b,r,r,on?col:'#edab5e')
 if(on){glow(a,b,r*4,col+'aa');oval(a,b,r*.7,r*.7,'#fffed8')}
 oval(a-r*.25,b-r*.36,r*.42,r*.25,'#fffc')}
 function wall(hole,front=true){
@@ -112,12 +131,16 @@ arc(-3,'#fa76a3',2);arc(-13,'#c691be',7);arc(-15,'#fff5ed',5);arc(-16,'white',1.
 }
 function cup(h){
 let [a,b,r,p]=h,[A,B]=P(a,b),W=r*scale(b),H=r*2.18
+glow(A,B+5,W*1.8,'#ffb04e99')
+oval(A,B+2,W+9,H+6,'#dd799883')
+oval(A,B+2,W+6,H+4,'#ffd491')
 oval(A+2,B+5,W+5,H+2,'#10043499')
 oval(A,B,W+3,H+2,'#983464')
-for(let i=0;i<=15;i++)oval(A,B-i,W+3,H+1,grad(A-W,0,A+W,0,'#93316b','#fff7fb','#ffb8cb','#fff','#ffa1b5','#7f275e'))
+for(let i=0;i<=15;i++)oval(A,B-i,W+3,H+1,grad(A-W,0,A+W,0,'#93316b','#fff7fb','#ff729a','#fff','#ffa1b5','#7f275e'))
 oval(A,B-15,W+3,H+2,'#fff7ec')
 oval(A,B-15,W-1,H-2,grad(A-W,B,A+W,B,'#160d38','#814880','#3a194c','#130f37'))
 oval(A,B-9,W-5,H-9,'#080721')
+for(let m of [-1,1]){let X=A+m*(W+1);oval(X,B-13,3,3,'#542838');oval(X,B-14,2.4,2.4,grad(X-2,B-16,X+2,B-12,'white','#63466e','white'))}
 oval(A-5,B-H-15,9,1.3,'white')
 }
 let cached
@@ -125,17 +148,19 @@ function cabinet(){
 let red=grad(0,0,390,0,'#73002c','#ff3565','#ff8a95','#fb134c','#9e003c','#f92d5b','#ff9193','#e41156','#70002d')
 box(0,0,390,800,0,'#200b36')
 box(6,5,378,786,32,red)
-box(10,8,370,780,29,grad(0,6,0,90,'#fff5dd','#ff7796','#fe245e','#970035'))
+box(10,8,370,780,29,grad(0,6,0,90,'#fff5dd','#ff7796','#ec89af','#893553'))
 box(16,15,358,67,22,'#720c38');box(17,18,356,66,21,'#ffd3ab')
 box(18,16,354,65,21,grad(0,16,0,81,'#090621','#382149','#130d2d'))
 box(26,19,338,24,12,'#ffffff0d')
 box(32,88,326,323,25,'#720537')
-box(36,91,318,315,23,grad(40,100,310,396,'#011e48','#038696','#15c9bd','#047093','#111648'))
-for(let i=0;i<60;i++)oval(50+(i*71)%286,112+(i*51)%255,.8,.8,'#ffffff59')
-glow(190,251,153,'#47ffec88')
+box(36,91,318,315,23,grad(40,100,310,396,'#357878','#7dd3ba','#98deca','#76cdb5','#42978e'))
+for(let side of [-1,1])for(let [i,col] of ['#d799be','#ffac9a','#ffe7b0'].entries()){
+g.beginPath();g.moveTo(195+side*(134-i*5),103);g.bezierCurveTo(195+side*156,244,195+side*(112-i*6),179,195+side*(144-i*6),271);g.lineWidth=5;g.strokeStyle=col;g.stroke()}
+for(let s of [-1,1]){for(let [a,b] of [[137,269],[128,108],[131,209]]){let X=195+s*a;oval(X,b+4,10,8,'#43143455');oval(X,b,9,7,'#ad684b');oval(X,b-2,9,7,'#ffe7ae');oval(X,b-4,7,6,grad(X,b-10,X,b+1,'#fff','#ffde5e','#f69431'));glow(X,b-4,19,'#ffb83599');oval(X-1,b-7,3,1.8,'white')}}for(let i=0;i<60;i++)oval(50+(i*71)%286,112+(i*51)%255,.8,.8,'#ffffff59')
+glow(190,251,153,'#fff7ad44')
 for(let s of [-1,1]){
 let a=195+s*172
-box(a-11,93,22,307,11,grad(a-11,0,a+11,0,'#830037','#ff7499','#ff3156','#80042a'))
+box(a-11,93,22,307,11,grad(a-11,0,a+11,0,'#830037','#ff7499','#ed8daf','#80042a'))
 box(a-8,98,2,290,1,'#fff7')
 }
 for(let [a,b,r,p] of drains){let [A,B]=P(a,b);oval(A,B-3,21,13,'#74f9ee');oval(A,B-3,20,12,'#15082f');oval(A,B-1,18,10,'#05061d')}
@@ -144,27 +169,40 @@ wall(ring,false)
 cups.slice(3).forEach(cup)
 wall(ring);wall(outer)
 strip(-52,52,-29,L,grad(0,390,0,744,'#65062d','#ff477e','#a10047','#f12660'))
-strip(-43,43,-29,L,grad(0,390,0,744,'#963050','#ff9175','#fff5c3','#ffbd7d','#ff785a','#ffbd7d','#ff936c'))
+strip(-43,43,-29,L,grad(0,390,0,744,'#397771','#7ac6b1','#99dfcb','#82d4ba','#89d7bf'))
 strip(-43,43,-29,L,grad(31,0,359,0,'#5e093ea6','#fff5','#fff0','#fff2','#fff0','#fff5','#6a013990'))
 for(let s of [-1,1]){
 function line(a,b,col){strip(s*a,s*b,-29,L,col)}
-line(42,51,grad(195+s*141,0,195+s*170,0,'#690532','#ff5e83','#ff0649','#67062f'))
+line(42,51,grad(195+s*141,0,195+s*170,0,'#690532','#ff5e83','#ff9db7','#67062f'))
 line(41,42,'#fffce2');line(39,41,'#f62656');line(38,39,'#fffaba')
-line(44,49,'#610c43');line(49,49.5,'#ffcade')
-line(27,30,'#ffffff30');line(26,26.4,'#fff6')
-for(let i=0;i<13;i++){let b=i*17-20;poly('#fff9',P(34*s,b),P(38*s,b+7),P(38*s,b+14),P(34*s,b+7))}
-}
-for(let j of [0,1,2]){let b=89+18*j;for(let s of [-1,1])poly('#f02459',P(0,b+12),P(10*s,b),P(10*s,b+6),P(0,b+18))}
-for(let a of [-20,-13,13,20]){let [A,B]=P(a,120);poly('#fffbd3',[A,B-11],[A+2,B-2],[A+8,B],[A+2,B+2],[A,B+11],[A-2,B+2],[A-8,B],[A-2,B-2])}
+line(44,49,'#8a4769');line(49,49.5,'#ffcade')
+line(43,44,'#fff6dc');line(49,50,'#fff1c8')
+for(let [i,col] of ['#c595ce','#fb98ae','#ffb491','#ffe4b4'].entries()){
+g.beginPath();g.moveTo(195+s*(130-i*8),390)
+g.bezierCurveTo(195+s*180,485,195+s*(40-i*9),430,195+s*(89-i*9),535)
+g.bezierCurveTo(195+s*(160-i*10),640,195+s*(123-i*10),676,195+s*(80-i*10),744)
+g.lineWidth=10;g.strokeStyle=col;g.stroke()}
+for(let m=0;m<2;m++){
+let A=195+s*(137+m*13)
+g.beginPath();g.moveTo(A,390);g.lineTo(A+s*24,743)
+for(let [w,col] of [[5,'#58374f'],[3.5,'#a8a2be'],[1.4,'#fffae5']]){g.lineWidth=w;g.strokeStyle=col;g.stroke()}}
+for(let [a,b,r] of [[58,423,9],[104,585,13],[71,699,6],[31,620,6],[90,409,5],[42,481,5]]){
+let X=195+s*a;poly('#fff1be',[X,b-r*1.6],[X+2,b-2],[X+r,b],[X+2,b+2],[X,b+r*1.6],[X-2,b+2],[X-r,b],[X-2,b-2])}}
+function logo(a,b,size){
+g.save();g.translate(a,b);g.transform(1,0,-.17,1,0,0)
+for(let i=0;i<2;i++)for(let j of [4,2,0])label(['SKEE','ROLL'][i],0,i*size*.86+j,size,['#fff6c9','','#ee718a','','#6e3759'][j]);g.restore()}
+logo(195,510,37)
+for(let j=0;j<3;j++)oval(179+j*16,563,5,5,grad(0,558,0,568,'#ffecf6','#523563','#120c29'))
+for(let a of [-20,20]){let [A,B]=P(a,120);poly('#fffbd3',[A,B-11],[A+2,B-2],[A+8,B],[A+2,B+2],[A,B+11],[A-2,B+2],[A-8,B],[A-2,B-2])}
 for(let s of [-1,1]){poly('#ffffff29',P(s*36,155),P(s*36,187),P(s*11,91),P(s*9,67));poly('#ffffff20',P(s*36,145),P(s*36,150),P(s*11,60))}
-strip(-38,38,25,26,'#fff9')
-box(0,742,390,58,0,'#970532');box(0,744,390,56,0,grad(0,744,0,800,'#ffb0ac','#ff2358','#980439'))
+box(32,387,326,5,2,grad(0,387,0,392,'#5d3448','#fff3c9','#ad6870'));strip(-38,38,25,26,'#fff9')
+box(0,742,390,58,0,'#970532');box(0,744,390,56,0,grad(0,744,0,800,'#ffb0ac','#e695b7','#980439'))
 box(65,750,260,40,20,'#ffc399');box(66,751,258,37,19,'#230f34')
 }
 function draw(){
 if(!cached){cabinet();cached=document.createElement('canvas');cached.width=c.width;cached.height=c.height;cached.getContext('2d').drawImage(c,0,0)}
 g.drawImage(cached,0,0,390,800)
-for(let [a,title,val] of [[74,'SCORE',score],[195,'BAL',Math.min(9,n+(phase==='result'?0:1))+' / 9'],[316,'RECORD',best]]){label(title,a,36,10,'#ff99ae');label(val,a,67,26,'#fff7ca')}
+for(let [a,title,val] of [[115,'SCORE',String(score).padStart(3,'0')],[207,'BAL',Math.min(9,n+(phase==='result'?0:1))+' / 9'],[303,'RECORD',best]]){label(title,a,36,10,'#ff99ae');label(val,a,67,26,'#fff7ca')}
 for(let i=0;i<9;i++)oval(115+i*20,94,5,3,i<n?'#412244':mint)
 for(let s of [-1,1]){
 for(let i=0;i<12;i++)bulb(195+s*172,111+i*24,5,i)
@@ -173,7 +211,7 @@ if(phase==='sink'){
 let [a,b,r,p]=fall.hole,[A,B]=P(a,b),k=fall.time/.44,f=(1-k)**3
 let [X,D]=P(a+(fall.x-a)*f,b+(fall.y-b)*f)
 let cup=p>=30
-g.save();g.beginPath();g.ellipse(A,B-(cup?14:0),r*scale(b)-1,cup?r*2.18-2:10,0,0,7);g.rect(A-46,B-75,92,cup?62:75);g.clip()
+g.save();g.beginPath();g.ellipse(A,B-(cup?14:3),r*scale(b)-1,cup?r*2.18-2:10,0,0,7);g.rect(A-55,B-82,110,cup?68:79);g.clip()
 g.globalAlpha=Math.min(1,(1-k)*1.6)
 ball(X,D-14-fall.height*2*f+45*k*k,scale(b)*5*(1-.35*k),fall.spin+k*3)
 g.restore()
@@ -184,16 +222,56 @@ oval(a,b,r*1.1,r*.48,'#28101b55')
 if(drag&&drag.dy>0){g.save();g.translate(a,b-14);g.rotate(drag.angle*1.9);let l=45+drag.power*165;poly(navy,[-4,0],[-4,-l],[-11,-l],[0,-l-14],[11,-l],[4,-l],[4,0]);g.restore()}
 ball(a,b-14-h*2,r,spin)}
 if(phase==='sink'||phase==='air'){
-let [ax,ay]=P(x,y)
-g.save();g.beginPath();g.rect(ax-21,ay-50,42,71);g.clip()
-if(y>305&&y<317)wall(ring,false)
-for(let h of cups)if(phase==='air'&&y>h[1]&&Math.abs(x-h[0])<h[2]+5&&y-h[1]<h[2]+12)wall(h)
-if(y<270){if(Math.hypot(x,y-270)<35)wall(ring);if(Math.hypot(x,y-270)<50)wall(outer)}
-g.restore()}
+function cover(h,back=false){
+let [a,b,r]=h,[A,B]=P(a,b),W=r*scale(b),H=r*2.18
+g.save();g.beginPath()
+g.ellipse(A,B-17,W,H,0,back?Math.PI:0,back?2*Math.PI:Math.PI)
+g.ellipse(A,B+4,W,H,0,back?2*Math.PI:Math.PI,back?Math.PI:0,true)
+g.closePath();g.clip();g.drawImage(cached,0,0,390,800);g.restore()}
+if(y>305)cover(ring,true)
+for(let h of cups)if(y>h[1]&&phase==='air'&&Math.abs(x-h[0])<h[2]+6)cover(h)
+if(y<270){
+let d=Math.hypot(x,y-270)
+if(d<35||phase==='sink'&&fall.hole[3]===20)cover(ring)
+if(d<50||phase==='sink')cover(outer)}
+}
 label(drag?'KRACHT  '+Math.round(Math.max(0,drag.power||0)*100)+'%':phase==='ready'?'Veeg de bal omhoog':phase==='result'?(points?'+'+points:'Gemist'):'S K E E   R O L L',195,776,16,cream)
 if(phase==='result'||phase==='end'){g.fillStyle='#061528e8';g.fillRect(0,451,390,138);label(phase==='end'?score+' punten':points?'+'+points:'Gemist',195,522,41,gold);label(phase==='end'?'Tik voor een nieuwe ronde':'BAL '+n+' / 9',195,557,15)}
 }
+function button(b,str,pink=false){
+box(57,b+5,276,59,20,'#100921')
+box(57,b,276,59,20,grad(0,b,0,b+59,'#fff',pink?'#ffcedd':'#caffee',pink?'#f8b4cf':'#a9efde',pink?'#d679a9':'#62c6b6',pink?'#f4afc7':'#9ae6d5'))
+label(str,195,b+38,19,'#291936')}
+function menu(){
+box(23,24,47,47,15,grad(0,24,0,71,'#635276','#261b3b'))
+for(let i=0;i<3;i++)box(36,40+i*7,21,2.5,1,cream)
+if(!panel)return
+box(0,0,390,800,0,'#140c2e77')
+let home=panel==='home',top=home?219:83
+box(29,top,332,home?375:637,30,grad(0,top,0,top+370,'#fff6d8','#ff95b4','#ffc681'))
+box(32,top+3,326,home?369:631,28,grad(0,top,0,680,'#442e56','#19112f','#2b1d42'))
+if(home){
+for(let i=0;i<7;i++)bulb(117+i*26,251,4,i)
+label('SKEE ROLL',195,325,46,'#bd547d');label('SKEE ROLL',195,321,46,cream)
+label('R E C O R D    '+best,195,365,16,mint)
+button(407,active&&phase!=='end'?'Verder spelen':'Spelen')
+button(486,'Top 10 & statistieken',true)
+}else{
+label('TOP 10',195,138,33,cream)
+label('RONDES',99,177,10,mint);label('GEMIDDELD',195,177,10,mint);label('100 PUNTEN',290,177,10,mint)
+;[db.rounds,Math.round(db.sum/(db.rounds||1)),db.jacks].forEach((v,i)=>label(v,99+i*96,204,21))
+label('Raak   '+Math.round(100*db.hits/(9*db.rounds||1))+'%',195,233,14,mint)
+;['#','DATUM','RAAK','SCORE'].forEach((v,i)=>label(v,[69,144,234,303][i],269,11,'#ffb6ce'))
+for(let i=0;i<10;i++){
+let r=db.list[i],b=297+i*33
+if(i%2===0)box(49,b-20,292,30,9,'#ffffff0d')
+label(i+1,69,b,14,i<3?gold:cream)
+if(r){label(r.date,144,b,13);label(r.hits+'/9',234,b,13);label(r.score,303,b,16,mint)}
+else label('–',303,b,14,'#897995')}
+if(!db.rounds)label('Speel je eerste ronde',184,369,15)
+button(634,'Terug',true)}
+if(!saved)label('Opslag niet beschikbaar',195,736,13)}
 let last=0,acc=0
-function frame(ms){acc+=Math.min(.08,(ms-last)/1000);last=ms;while(acc>=1/240){step(1/240);acc-=1/240}draw();requestAnimationFrame(frame)}
+function frame(ms){if(!panel)acc+=Math.min(.08,(ms-last)/1000);last=ms;while(acc>=1/240){step(1/240);acc-=1/240}draw();menu();requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
 </script></html>
