@@ -26,63 +26,71 @@ button:focus-visible,[tabindex]:focus-visible{outline:3px solid #fff;outline-off
 [hidden]{display:none!important}
 #top{position:absolute;top:calc(8px + var(--sat));left:10px;right:10px;display:flex;gap:8px;align-items:center;pointer-events:none}
 #top>*{pointer-events:auto}
-.knob,.chip{height:44px;border-radius:22px;color:#3a2230;background:linear-gradient(#fff,#d8dde6 38%,#a9b1c0 52%,#eef1f6 88%,#c3cad6);box-shadow:inset 0 0 0 1px #fff,0 3px 8px #0008,0 0 0 1px #5a5f6e;display:grid;place-items:center}
-.knob{width:44px;position:relative}.knob:active{transform:translateY(1px)}
-.knob i{position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle at 35% 25%,#ffffffb0,#fff0 45%),var(--body);box-shadow:inset 0 -3px 6px #0006,0 1px 2px #0008}
-.knob svg{position:relative;width:20px;height:20px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.chip{margin-left:auto;padding:0 16px 0 10px;display:flex;gap:8px;font:20px Righteous,sans-serif}
+.knob,.chip{height:44px;border-radius:14px;color:#fff;background:#160b20d9;box-shadow:inset 0 0 0 1px #ffffff26;display:grid;place-items:center}
+.knob{width:44px}.knob:active,.chip:active{background:#2a1739}
+.knob i{display:none}
+.knob svg,.x svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.chip{margin-left:auto;padding:0 14px 0 12px;display:flex;gap:8px;font:19px Righteous,sans-serif}
 .chip svg,.tk svg{width:28px;height:18px;flex:none}
 #hud{position:absolute;left:0;right:0;bottom:calc(10px + var(--sab));display:grid;justify-items:center;gap:6px;pointer-events:none}
 #hint{font:17px Righteous,sans-serif;text-shadow:0 2px 0 #0009,0 0 12px #000a;text-align:center;padding:0 12px}
-#gauge{position:relative;width:min(300px,72vw);height:18px;border-radius:9px;background:#1a0a16;box-shadow:0 0 0 2px #e9edf3,0 0 0 3px #6b7080,0 4px 10px #0009,inset 0 3px 5px #000}
-#gauge b{position:absolute;left:3px;top:3px;bottom:3px;width:0;border-radius:6px;background:linear-gradient(#ffffffa0,#fff0 45%),linear-gradient(90deg,#24c6b8,#ffc82a 55%,#f0204a) 0 0/min(294px,calc(72vw - 6px)) 100%}
-#gauge u{position:absolute;top:-4px;bottom:-4px;width:3px;margin-left:-1px;background:#fff;border-radius:2px;box-shadow:0 0 4px #000;opacity:0}
+#gauge{position:relative;width:min(300px,72vw);height:14px;border-radius:7px;background:#160b20e6;box-shadow:0 0 0 1.5px #ffffff59;overflow:hidden}
+#gauge b{position:absolute;left:3px;top:3px;bottom:3px;width:0;border-radius:4px;background:linear-gradient(90deg,#24c6b8,#ffc82a 55%,#f0204a) 0 0/min(294px,calc(72vw - 6px)) 100%}
+#gauge s{position:absolute;top:0;bottom:0;width:1px;background:#ffffff40;left:25%}#gauge s+s{left:50%}#gauge s+s+s{left:75%}
+#gauge u{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:#fff;border-radius:2px;box-shadow:0 0 4px #000;opacity:0}
 .pop{position:absolute;transform:translate(-50%,-50%);font:64px/1 Shrikhand,serif;color:#fff6d8;-webkit-text-stroke:2px var(--ink);text-shadow:0 5px 0 var(--b),0 9px 16px #000a;animation:pop 1.25s cubic-bezier(.2,1.5,.4,1) forwards;pointer-events:none;white-space:nowrap}
 .pop.s{font:21px Righteous,sans-serif;-webkit-text-stroke:0;color:#ffe07a;text-shadow:0 2px 0 #000b,0 0 10px #000}
 .pop.big{font-size:92px;color:#ffd84a}
 @keyframes pop{0%{opacity:0;scale:.3}14%{opacity:1;scale:1.12}26%{scale:1}72%{opacity:1;translate:0 -14px}100%{opacity:0;translate:0 -52px}}
-#toast{position:absolute;left:50%;top:calc(64px + var(--sat));transform:translate(-50%,-140px);transition:transform .45s cubic-bezier(.2,1.3,.4,1);background:linear-gradient(#fff,#ffe9ae 45%,#ffc53d 52%,#ffdf86);color:var(--ink);border-radius:16px;padding:10px 18px;font:16px Righteous,sans-serif;box-shadow:0 6px 18px #000a,inset 0 0 0 2px #fff;width:max-content;max-width:88vw;text-align:center;pointer-events:none;z-index:9}
+#toast{position:absolute;left:50%;top:calc(62px + var(--sat));transform:translate(-50%,-160px);transition:transform .35s cubic-bezier(.2,.9,.3,1);background:#ffc433;color:var(--ink);border-radius:14px;padding:10px 16px;font:15px/1.3 Righteous,sans-serif;box-shadow:0 8px 24px #0009;width:max-content;max-width:88vw;text-align:center;pointer-events:none;z-index:9}
 #toast.on{transform:translate(-50%,0)}
-#panel{position:absolute;inset:0;display:grid;place-items:center;padding:calc(60px + var(--sat)) 12px calc(12px + var(--sab));background:radial-gradient(#12071f55,#12071fcc)}
-.box{position:relative;width:min(440px,100%);max-height:100%;display:flex;flex-direction:column;border-radius:30px;padding:8px;background:linear-gradient(135deg,#fff,#b7bfcd 18%,#fdfefe 34%,#8b93a5 52%,#f3f5f9 70%,#a2aabb 86%,#fff);box-shadow:0 20px 50px #000b,0 0 0 1px #4a4f5e}
-.in{border-radius:23px;overflow:hidden;display:flex;flex-direction:column;min-height:0;background:linear-gradient(#ffffff38,#fff0 90px),radial-gradient(120% 60% at 50% 0,#ffffff22,#fff0),var(--body);box-shadow:inset 0 0 0 2px #0004,inset 0 -30px 50px #0005}
-.hd{padding:16px 18px 10px;text-align:center;position:relative}
-.hd h1{font:400 32px/1.05 Shrikhand,serif;margin:0;color:#fff6d8;text-shadow:0 3px 0 var(--ink),0 6px 12px #0007}
-.hd p{margin:6px 0 0;font-size:14px;color:#fff}
-.bd{padding:6px 14px 14px;overflow:auto;min-height:0;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-.ft{padding:10px 14px 16px;display:grid;gap:10px}
-.btn{position:relative;display:block;width:100%;min-height:54px;border-radius:18px;font:21px Righteous,sans-serif;color:var(--ink);background:linear-gradient(#fffef8,#ffeab8 46%,#ffc433 52%,#ffd765 92%);box-shadow:0 5px 0 #8f4a00,0 9px 16px #0007,inset 0 0 0 2px #ffffffb0;padding:8px 14px}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #8f4a00,0 3px 8px #0007,inset 0 0 0 2px #ffffffb0}
-.btn.big{min-height:66px;font-size:27px}
-.btn.alt{background:linear-gradient(#fff,#eef1f6 46%,#bfc7d5 52%,#e4e8ef 92%);box-shadow:0 5px 0 #5d6478,0 9px 16px #0007,inset 0 0 0 2px #fff}
-.btn.alt:active{box-shadow:0 1px 0 #5d6478,0 3px 8px #0007,inset 0 0 0 2px #fff}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.two .btn{font-size:18px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.card{position:relative;text-align:left;border-radius:18px;padding:10px;background:#1c0a1ad0;box-shadow:inset 0 0 0 2px #ffffff2e;display:flex;flex-direction:column;gap:4px;min-width:0}
-.card:active{transform:scale(.98)}
-.card.sel{box-shadow:inset 0 0 0 3px #ffd34a,0 0 18px #ffc02e66}
-.card h2{font:400 18px/1.15 Righteous,sans-serif;margin:2px 0 0;color:#fff6d8}
-.card p{margin:0;font-size:13px;line-height:1.3;color:#e9d9e4;flex:1}
-.card img,.card canvas{display:block;margin:0 auto;height:112px;width:auto;border-radius:10px}
-.card.ball img{height:92px}.lock img,.lock canvas{filter:saturate(.45) brightness(.7)}
-.tag{margin-top:4px;min-height:32px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;font:15px Righteous,sans-serif;background:#ffffff1c;color:#fff}
-.tag.buy{background:linear-gradient(#fff0b8,#ffc433);color:var(--ink)}.tag.on{background:linear-gradient(#a8f5e6,#22bfae);color:#04302c}
-.st{display:grid;grid-template-columns:auto 1fr;gap:3px 8px;align-items:center;font-size:12px;color:#f3e6ee}
-.st i{height:7px;border-radius:4px;background:#ffffff24;overflow:hidden}.st i:before{content:"";display:block;height:100%;width:var(--w);background:linear-gradient(#ffffff90,#fff0),#ffc433;border-radius:4px}
-.mis{border-radius:16px;background:#1c0a1ad0;box-shadow:inset 0 0 0 2px #ffffff2e;padding:12px 14px;margin-bottom:10px}
-.mis div{display:flex;justify-content:space-between;gap:10px;align-items:center}.mis b{font:400 17px/1.2 Righteous,sans-serif;color:#fff6d8}
-.tk{display:inline-flex;gap:6px;align-items:center;font:16px Righteous,sans-serif;color:#ffd964;white-space:nowrap}
-.bar{height:14px;border-radius:7px;background:#0006;margin-top:9px;box-shadow:inset 0 2px 3px #000;overflow:hidden}.bar i{display:block;height:100%;border-radius:7px;background:linear-gradient(#ffffffb0,#fff0 50%),var(--a)}
-.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.kv div{background:#1c0a1ad0;border-radius:14px;padding:8px 4px;text-align:center;font-size:12px;color:#f3e6ee;box-shadow:inset 0 0 0 2px #ffffff2e}.kv b{display:block;font:22px Righteous,sans-serif;color:#fff6d8}
-table{width:100%;border-collapse:collapse;background:#1c0a1ad0;border-radius:16px;overflow:hidden;font-size:14px}td,th{padding:8px 10px;text-align:left}th{font-weight:500;font-size:13px;color:#f3d9e8}tr+tr td{border-top:1px solid #ffffff1c}td:last-child,th:last-child{text-align:right}td:last-child{font:17px Righteous,sans-serif;color:#ffd964}
-.pick{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding:2px;touch-action:pan-x}.pick button{flex:none;min-height:40px;padding:0 14px;border-radius:12px;background:#1c0a1ad0;font:15px Righteous,sans-serif}.pick .on{background:linear-gradient(#fff0b8,#ffc433);color:var(--ink)}
-.sc{font:84px/1 Righteous,sans-serif;text-align:center;color:#fff6d8;text-shadow:0 5px 0 var(--ink),0 10px 20px #0008;margin:2px 0 8px}
-.sum{background:#1c0a1ad0;border-radius:16px;padding:10px 16px;box-shadow:inset 0 0 0 2px #ffffff2e}.sum div{display:flex;justify-content:space-between;padding:4px 0}.sum div:last-child{border-top:2px dashed #ffffff40;margin-top:4px;padding-top:9px;font:20px Righteous,sans-serif;color:#ffd964}
-.wm{position:absolute;right:12px;top:12px}
-.note{font-size:13px;text-align:center;margin:0;color:#fff}
+#panel{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:calc(62px + var(--sat)) 12px calc(12px + var(--sab));background:#0b0413a6}
+.box{width:100%;max-width:440px;max-height:100%;display:flex;flex-direction:column;border-radius:22px;overflow:hidden;background:#1a0e25;box-shadow:0 24px 60px #000a,inset 0 0 0 1px #ffffff24}
+.box.tall{height:min(680px,100%)}
+.in{display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.hd{flex:none;padding:22px 18px 8px;text-align:center}
+.hd h1{font:400 28px/1.1 Shrikhand,serif;margin:0;color:#fff6d8}.hd h1.logo{font-size:44px}
+.hd p{margin:6px 0 0;font-size:14px;color:#cdbfd6}
+.tabs{display:flex;gap:6px;align-items:center;padding:10px;border-bottom:1px solid #ffffff1a}
+.tabs nav{flex:1;display:grid;grid-template-columns:repeat(4,auto);min-width:0}
+.tabs nav button{height:44px;border-radius:12px;font:16px Righteous,sans-serif;color:#cdbfd6;white-space:nowrap}
+.tabs nav .on{background:#ffffff1f;color:#fff}
+.x{flex:none;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:#cdbfd6}.x:active{background:#ffffff1f}
+.bd{flex:1 1 auto;min-height:0;padding:12px;overflow-x:hidden;overflow-y:auto;touch-action:pan-y;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+.ft{flex:none;padding:12px 16px 16px;display:grid;gap:8px}
+.btn{display:block;width:100%;min-height:50px;border-radius:14px;font:18px Righteous,sans-serif;color:var(--ink);background:#ffc433;padding:8px 14px}
+.btn:active{background:#e9ab17}
+.btn.big{min-height:58px;font-size:23px}
+.btn.alt{background:#ffffff17;color:#fff}.btn.alt:active{background:#ffffff2b}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.list{display:grid;gap:8px}
+.card{text-align:left;border-radius:16px;padding:10px;background:#ffffff0f;box-shadow:inset 0 0 0 1px #ffffff14;display:flex;flex-direction:column;gap:4px;min-width:0;touch-action:pan-y}
+.card:active{background:#ffffff1c}
+.card.sel{box-shadow:inset 0 0 0 2px #ffc433}
+.card h2{font:400 17px/1.15 Righteous,sans-serif;margin:4px 0 0;color:#fff}
+.card p{margin:0;font-size:13px;line-height:1.3;color:#cdbfd6;flex:1}
+.card canvas{display:block;margin:0 auto;height:112px;width:auto;border-radius:10px}
+.lock img,.lock canvas{filter:saturate(.6) brightness(.8)}
+.card.ball{flex-direction:row;align-items:center;gap:10px;padding:8px 10px 8px 6px}
+.ball img{flex:none;width:64px;height:64px}.ball .tx{flex:1;min-width:0}.ball h2{margin:0 0 2px}
+.act{flex:none;width:84px;text-align:center}.act small{display:block;margin-top:4px;font-size:12px;color:#cdbfd6}
+.tag{margin-top:4px;min-height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:6px;font:15px Righteous,sans-serif;background:#ffffff17;color:#fff}.act .tag{margin:0}
+.tag.buy{background:#ffc433;color:var(--ink)}.tag.on{background:none;color:#ffc433}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;font-size:12px;line-height:1.2;color:#cdbfd6}
+.st i{display:block;height:4px;margin-top:3px;border-radius:2px;background:#ffffff24;overflow:hidden}.st i:before{content:"";display:block;height:100%;width:var(--w);background:#ffc433}
+.mis{border-radius:16px;background:#ffffff0f;padding:12px 14px;margin-bottom:8px;color:#cdbfd6}
+.mis div{display:flex;justify-content:space-between;gap:10px;align-items:center}.mis b{font:400 16px/1.25 Righteous,sans-serif;color:#fff}
+.tk{display:inline-flex;gap:6px;align-items:center;font:16px Righteous,sans-serif;color:#ffd05a;white-space:nowrap}
+.mis .bar{display:block;height:6px;border-radius:3px;background:#ffffff1f;margin:10px 0 6px;overflow:hidden}.bar i{display:block;height:100%;border-radius:3px;background:#ffc433}
+.kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}.kv div{background:#ffffff0f;border-radius:12px;padding:8px 2px;text-align:center;font-size:12px;color:#cdbfd6}.kv b{display:block;font:21px Righteous,sans-serif;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 8px;text-align:left}th{font-weight:500;font-size:13px;color:#cdbfd6}td{border-top:1px solid #ffffff1a}td:last-child,th:last-child{text-align:right}td:last-child{font:17px Righteous,sans-serif;color:#ffd05a}
+.pick{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;touch-action:pan-x pan-y;scrollbar-width:none}.pick button{flex:none;min-height:40px;padding:0 14px;border-radius:12px;background:#ffffff0f;color:#cdbfd6;font:15px Righteous,sans-serif}.pick .on{background:#ffc433;color:var(--ink)}
+.sc{font:80px/1 Righteous,sans-serif;text-align:center;color:#fff;margin:2px 0 12px}
+.sum{background:#ffffff0f;border-radius:16px;padding:10px 16px}.sum div{display:flex;justify-content:space-between;padding:4px 0}.sum div:last-child{border-top:1px solid #ffffff26;margin-top:6px;padding-top:10px;font:19px Righteous,sans-serif;color:#ffd05a}
+.note{font-size:13px;text-align:center;margin:0;color:#cdbfd6}
 #nogl{position:absolute;inset:0;display:grid;place-items:center;padding:30px;text-align:center;font-size:18px}
 #ann{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-@media(max-height:560px){.hd{padding:10px 18px 4px}.hd h1{font-size:26px}.btn,.btn.big{min-height:46px;font-size:19px}.ft{padding:6px 14px 14px}}
+@media(max-height:560px){.hd{padding:10px 18px 4px}.hd h1,.hd h1.logo{font-size:26px}.tabs{padding:4px 10px}.btn,.btn.big{min-height:44px;font-size:18px}.ft{padding:8px 14px 12px}.sc{font-size:52px}}
 @media(prefers-reduced-motion:reduce){.pop{animation-duration:1.6s;animation-timing-function:linear}#toast{transition:none}}
 
 </style>
@@ -91,7 +99,7 @@ table{width:100%;border-collapse:collapse;background:#1c0a1ad0;border-radius:16p
 <canvas id="stage" tabindex="0" aria-label="Skeeballkast. Veeg de bal omhoog, of gebruik de pijltjes en de spatiebalk."></canvas>
 <div id="vig"></div>
 <div id="pops"></div>
-<div id="hud" hidden><div id="hint"></div><div id="gauge" aria-hidden="true"><b id="gb"></b><u id="gu"></u></div></div>
+<div id="hud" hidden><div id="hint"></div><div id="gauge" aria-hidden="true"><b id="gb"></b><s></s><s></s><s></s><u id="gu"></u></div></div>
 <div id="panel" hidden></div>
 <div id="top">
 <button class="knob" id="menu" aria-label="Menu"><i></i><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
@@ -4492,7 +4500,7 @@ const BOARD = { phi: 28 * RAD, D: LANE.lipD + 1.05, H: .95, VL: 11.5, W: 3.9, ba
 BOARD.back = BOARD.D + BOARD.VL * Math.cos(BOARD.phi)
 const SB = Math.sin(BOARD.phi), CB = Math.cos(BOARD.phi)
 const WALL = .07                       // halve wanddikte van ringen en bekers
-const V_MIN = 22, V_MAX = 47           // worpsnelheid bij 0% en 100% kracht
+const V_MIN = 25, V_MAX = 47           // worpsnelheid bij 0% en 100% kracht
 
 /* ── Banen ── u = links/rechts, v = omhoog over het bord, r = straal, H = randhoogte, p = punten */
 const LANES = [
@@ -4564,7 +4572,8 @@ function newBall(spec, x = 0) {
     t: 0, over: false, sunk: null, done: false, result: null, stall: 0, nudges: 0, bank: false, h: 9, contact: false }
 }
 function launch(b, power, angle) {
-  const s = V_MIN + (V_MAX - V_MIN) * power
+  // laat je de bal verderop los, dan slaat hij wat luchtweerstand over: corrigeren zodat gelijke kracht gelijk blijft
+  const s = (V_MIN + (V_MAX - V_MIN) * power) * Math.exp(.012 * b.z)
   b.vx = s * Math.sin(angle); b.vz = -s * Math.cos(angle); b.vy = 0
   b.wx = b.vz / R; b.wz = -b.vx / R; b.wy = 0
 }
@@ -5170,7 +5179,7 @@ function bulbTick(now, party) {
 }
 
 /* ─ camera: past zich aan elk scherm aan ─ */
-const cam = { base: null, shot: null, mix: 0 }
+const cam = { base: null, el: 0 }
 function fitCam(pts, el, W, H, mt, mb) {
   const asp = W / H, f = Math.tan(camera.fov * RAD / 2), up = V3(0, Math.cos(el), -Math.sin(el)), dir = V3(0, -Math.sin(el), -Math.cos(el)), tT = f * (1 - 2 * mt / H), tB = f * (1 - 2 * mb / H)
   const P = pts.map(p => [Math.abs(p[0]), V3(...p).dot(up), V3(...p).dot(dir)])
@@ -5186,18 +5195,14 @@ function layout() {
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, quality)); renderer.setSize(W, H, false)
   camera.aspect = W / H; camera.updateProjectionMatrix()
   const b = -BOARD.back, st = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sat')) || 0
-  const pts = [[3.1, 0, 1.4], [5, 13.75, b + .7], [5, 9.8, b + .7], [4.75, 3.6, -LANE.lipD - .4]], bot = por ? 72 : 50
+  const pts = [[3.1, 0, 1.4], [5, 13.75, b + .7], [5, 9.8, b + .7], [4.75, 3.6, -LANE.lipD - .4]], bot = 76
   // kies de kijkhoek waarbij de kast het scherm het beste vult
   let best = 1e9; for (let e = por ? 21 : 25; e <= 33; e++) { const p = fitCam(pts, e * RAD, W, H, 58 + st, bot), D = p.distanceTo(V3(0, 4, b)); if (D < best - .15) { best = D; cam.el = e * RAD; cam.base = p } }
-  cam.shot = fitCam([[4.5, 13.75, b + .7], [4.2, 9.8, b], [4.05, 1, -LANE.lipD], [0, .6, -LANE.lipD + 2]], cam.el, W, H, 58 + st, 66)
   scene.fog = new T3.Fog('#1d0c2b', best + 6, best + 38)
+  // vaste camera: staat alleen hier, verandert nooit tijdens een worp
+  camera.position.copy(cam.base); camera.rotation.set(-cam.el, 0, 0, 'YXZ'); camera.updateMatrixWorld()
 }
 let quality = 2
-function camTick(dt, focus, sway) {
-  cam.mix += (focus - cam.mix) * (1 - Math.exp(-dt * (focus > cam.mix ? 5 : 3.2)))
-  camera.position.lerpVectors(cam.base, cam.shot, cam.mix)
-  camera.position.x += sway * 1.6; camera.rotation.set(-cam.el, sway * .045, 0, 'YXZ')
-}
 
 /* ═══════════════════════════════════════════════════════════════════
    GELUID — volledig gesynthetiseerd
@@ -5278,7 +5283,7 @@ function addTickets(n) { S.tickets += n; S.total += n; save(); chip() }
 /* ═══════════════════════════════════════════════════════════════════
    SPELVERLOOP
    ═══════════════════════════════════════════════════════════════════ */
-const $ = id => document.getElementById(id), TS = .9
+const $ = id => document.getElementById(id), TS = 1
 let L = LANES.find(l => l.id === S.lane), spec = BALLS.find(b => b.id === S.ball)
 let ball = null, phase = 'klaar', gameT = 0, acc = 0, wait = 0, roll = 0, view = 'home', active = false
 let g = null, party = 0, flash = null, lastPower = null, aim = null, tilt = 0
@@ -5293,10 +5298,11 @@ function ballShow(v) { ballHolder.clear(); if (v) ballHolder.add(ballMesh(ball.s
 
 function shoot(power, angle) {
   power = clamp(power, 0, 1); lastPower = power; roll = 0
-  ball.x = clamp(ball.x, -2, 2); ball.z = 0; launch(ball, power, clamp(angle, -11, 11) * RAD); phase = 'rolt'; bumps = 0; aim = null; acc = 0
+  angle = clamp(angle, -11, 11); lastAngle = angle
+  ball.x = clamp(ball.x, -XMAX, XMAX); launch(ball, power, angle * RAD); phase = 'rolt'; bumps = 0; aim = null; acc = 0
   if (live()) puff(300, .6, .18, .35); hint(); gauge(power)
 }
-let bumps = 0
+let bumps = 0, lastAngle = 0
 function onEvent(kind, hit, o) {
   if (kind === 'raak') return scored(o)
   hitSound(kind, hit)
@@ -5351,6 +5357,7 @@ function tick(dt) {
     if (ball.done) ballDone()
   } else { gameT += dt * TS; if (phase === 'wacht' && (wait -= dt) <= 0) next() }
   if (roll > 0) roll = Math.max(0, roll - dt * 2.6)
+  if (phase === 'klaar') holdTick(dt)
   keysTick(dt)
 }
 function tickQuality(dt) { if (document.hidden || dt >= .05) return; frames++; slow += dt; if (frames === 90) { const a = slow / 90; if (a > .024 && quality > 1) { quality = Math.max(1, quality - .35); layout() } frames = slow = 0 } }
@@ -5374,12 +5381,10 @@ function render(dt, now) {
   for (const [h, k] of kit.holes) { k.flash = Math.max(0, k.flash - dt * .9); const lit = g && active && h === g.lit, bl = lit ? .5 + .5 * Math.sin(now * 7) : 0; k.glow.material.color.copy(k.col).multiplyScalar(.75 + k.flash * 2.5 + bl); k.ring.visible = lit || k.flash > 0; k.ring.scale.setScalar(1 + bl * .06 + (1 - k.flash) * (k.flash > 0 ? .5 : 0)); k.ring.material.opacity = lit ? .35 + bl * .65 : k.flash }
   party = Math.max(0, party - dt); bulbTick(now, party > 0); confTick(dt)
   /* richtstippen */
-  aimG.visible = !!(aim && aim.p > .02); if (aimG.visible) aimDots.forEach((m, i) => { const d = .9 + i * (.35 + aim.p * .55), a = aim.a * RAD; m.position.set(ball.x + Math.sin(a) * d, .04 + surf(d), -Math.cos(a) * d); m.material.opacity = m.children[0].material.opacity = 1 - i / 14; m.scale.setScalar(1.15 - i * .05); m.visible = Math.abs(m.position.x) < 2.6 && d < LANE.D0 })
+  aimG.visible = !!(aim && aim.p > .02); if (aimG.visible) aimDots.forEach((m, i) => { const d = .9 + i * (.35 + aim.p * .55), a = aim.a * RAD; m.position.set(ball.x + Math.sin(a) * d, .04 + surf(d), Math.min(0, ball.z) - Math.cos(a) * d); m.material.opacity = m.children[0].material.opacity = 1 - i / 14; m.scale.setScalar(1.15 - i * .05); m.visible = Math.abs(m.position.x) < 2.6 && d < LANE.D0 })
   /* geluid van rollen */
   if (snd.ctx) { const v = moving && ball.contact ? Math.hypot(ball.vx, ball.vy, ball.vz) : 0; snd.rg.gain.setTargetAtTime(S.mute || view ? 0 : Math.min(.5, v / 70), snd.ctx.currentTime, .025); snd.rf.frequency.setTargetAtTime(110 + v * 13, snd.ctx.currentTime, .04) }
   drawLed(dt, now)
-  const focus = moving && !reduce ? clamp((-ball.z - 3) / 10, 0, 1) * .85 : phase === 'wacht' && !reduce ? .85 : 0
-  camTick(dt, view ? 0 : focus, view && !reduce ? Math.sin(now * .35) : 0)
   renderer.render(scene, camera)
 }
 function drawLed(dt, now) {
@@ -5400,50 +5405,102 @@ function toast(s) { tq.push(s); if (!tOn) nextToast() }
 function nextToast() { const s = tq.shift(); if (!s) { tOn = false; return } tOn = true; $('toast').textContent = s; $('toast').classList.add('on'); setTimeout(() => { $('toast').classList.remove('on'); setTimeout(nextToast, 480) }, 2600) }
 
 /* ═══════════════════════════════════════════════════════════════════
-   BESTURING — veeg omhoog om te gooien, of trek de bal naar achteren om te richten
+   BESTURING — de bal volgt je vinger. Veeg langzaam = zacht, snel = hard, schuin = schuin.
+   Opzij schuiven = andere startplek. Naar achteren trekken en loslaten kan ook.
    ═══════════════════════════════════════════════════════════════════ */
 let ptr = null
+const XMAX = 2.1, ZFOLLOW = -8, SH = () => Math.min(innerHeight, 900)
+const _v = V3(0, 0, 0)
+/* schermpunt → plek op de baan, zodat de bal precies onder je vinger blijft */
+function toLane(px, py) {
+  _v.set(px / innerWidth * 2 - 1, 1 - py / innerHeight * 2, .5).unproject(camera).sub(camera.position)
+  if (_v.y > -1e-3) return [0, ZFOLLOW]
+  const k = (R - camera.position.y) / _v.y
+  return [camera.position.x + _v.x * k, camera.position.z + _v.z * k]
+}
 stageEl.addEventListener('pointerdown', e => {
-  audioOn(); if (view || phase !== 'klaar' || ptr) return
-  ptr = { id: e.pointerId, x: e.clientX, y: e.clientY, s: [[e.clientX, e.clientY, e.timeStamp]], pull: false }
+  audioOn(); if (view || phase !== 'klaar' || ptr || kP !== null) return
+  _v.set(ball.x, R, 0).project(camera)
+  // bx, by = waar de bal op het scherm ligt; je hoeft hem dus niet precies te raken
+  ptr = { id: e.pointerId, x: e.clientX, y: e.clientY, bx: (_v.x + 1) / 2 * innerWidth, by: (1 - _v.y) / 2 * innerHeight, x0: ball.x, tx: ball.x, tz: 0, s: [[e.clientX, e.clientY, e.timeStamp]], pull: false }
+  aim = null
   try { stageEl.setPointerCapture(e.pointerId) } catch (_) { }
 })
 stageEl.addEventListener('pointermove', e => {
   if (!ptr || ptr.id !== e.pointerId) return
-  for (const q of e.getCoalescedEvents?.() || [e]) ptr.s.push([q.clientX, q.clientY, q.timeStamp]); if (ptr.s.length > 80) ptr.s.splice(0, 40)
+  const c = e.getCoalescedEvents?.() || []; for (const q of c.length ? c : [e]) ptr.s.push([q.clientX, q.clientY, q.timeStamp]); if (ptr.s.length > 160) ptr.s.splice(0, 80)
   const dy = e.clientY - ptr.y, dx = e.clientX - ptr.x
-  if (dy > 14) ptr.pull = true; else if (dy < 4) ptr.pull = false
-  if (ptr.pull) { aim = pullAim(dx, dy); gauge(aim.p); $('hint').textContent = `Kracht ${Math.round(aim.p * 100)}%: laat los om te gooien` } else if (aim) { aim = null; gauge(0); hint() }
+  if (dy > 18 && dy > Math.abs(dx) * .6) ptr.pull = true; else if (dy < 6) ptr.pull = false
+  if (ptr.pull) {
+    aim = pullAim(dx, dy); ptr.tx = ptr.x0; ptr.tz = aim.p * .9; gauge(aim.p); $('hint').textContent = throwText(aim.p, aim.a) + ' · laat los'; return
+  }
+  aim = null
+  // veeg je omhoog, dan telt een klein beetje scheef nauwelijks mee; puur opzij schuiven volgt 1-op-1
+  const tilt = Math.abs(Math.atan2(dx, Math.max(0, -dy))) / RAD, [lx, lz] = toLane(ptr.bx + dx * tilt / (tilt + 5), ptr.by + dy)
+  ptr.tx = clamp(lx, -XMAX, XMAX); ptr.tz = clamp(lz, ZFOLLOW, .4)
+  const f = flick(ptr.s)
+  gauge(f.p); $('hint').textContent = f.p > 0 ? throwText(f.p, f.a) : 'Schuif opzij om te mikken, veeg omhoog om te gooien'
+  // voorbij de loslaatlijn: de bal verlaat je hand met de snelheid die je vinger nu heeft
+  if (-dy > SH() * .24 && f.p > 0) { ptr = null; release(f) }
 })
 /* trekbereik past zich aan de ruimte onder de vinger aan */
 const pullAim = (dx, dy) => { const room = clamp(innerHeight - ptr.y - 22, 90, 260); return { p: clamp((dy - 12) / (room - 12), 0, 1), a: clamp(-Math.atan2(dx, Math.max(50, dy)) / RAD * .22, -11, 11) } }
-/* veegsnelheid (schermhoogtes per seconde) → kracht, logaritmisch zodat hij nauwkeurig doseert */
-function flickPower(v) { return clamp(Math.log(v / .7) / Math.log(7.5 / .7), 0, 1) }
+/* veegsnelheid (schermhoogtes per seconde) → kracht. Logaritmisch: elke 26% sneller vegen = 10% meer kracht */
+const FLICK = { min: .5, max: 5 }
+const flickPower = v => v <= FLICK.min ? 0 : Math.min(1, Math.log(v / FLICK.min) / Math.log(FLICK.max / FLICK.min))
+/* veegrichting → werphoek: rustig rond het midden (kleine trillingen tellen nauwelijks), scherper als je echt schuin veegt */
+const flickAngle = deg => clamp(deg * .24 * Math.abs(deg) / (Math.abs(deg) + 4), -11, 11)
+function flick(s) {
+  const end = s.at(-1), n = s.length
+  // snelheid: rechte lijn door de laatste 60 ms, zodat één hakkelig meetpunt niets uitmaakt
+  let i = n - 1; while (i > 0 && (end[2] - s[i - 1][2] <= 60 || n - i < 3) && end[2] - s[i - 1][2] < 120) i--
+  let mt = 0, mx = 0, my = 0, k = n - i; for (let j = i; j < n; j++) { mt += s[j][2] / k; mx += s[j][0] / k; my += s[j][1] / k }
+  let tt = 0, tx = 0, ty = 0; for (let j = i; j < n; j++) { const d = s[j][2] - mt; tt += d * d; tx += d * (s[j][0] - mx); ty += d * (s[j][1] - my) }
+  if (tt < 1) return { p: 0, a: 0 }
+  const vx = tx / tt * 1000, vy = -ty / tt * 1000
+  // richting: over een langer stuk van de veeg, vanaf het laagste punt
+  let st = end; for (let j = n - 1; j >= 0 && end[2] - s[j][2] < 180; j--) if (s[j][1] > st[1]) st = s[j]
+  const up = st[1] - end[1]
+  if (vy <= 0 || up < 16) return { p: 0, a: 0 }
+  return { p: flickPower(Math.hypot(vx, vy) / SH()), a: flickAngle(Math.atan2(end[0] - st[0], up) / RAD) }
+}
+const throwText = (p, a) => `Kracht ${Math.round(p * 100)}% · ${Math.abs(a) < .4 ? 'recht' : Math.abs(a).toFixed(1).replace('.', ',') + '° ' + (a < 0 ? 'links' : 'rechts')}`
+function release(f) { shoot(f.p, f.a); buzz(10) }
 stageEl.addEventListener('pointerup', e => {
   if (!ptr || ptr.id !== e.pointerId) return
-  const p = ptr; p.s.push([e.clientX, e.clientY, e.timeStamp])
-  if (p.pull) { const a = pullAim(e.clientX - p.x, e.clientY - p.y); ptr = null; aim = null; if (a.p > .04) shoot(a.p, a.a); else { gauge(0); hint() } return }
+  const p = ptr, last = p.s.at(-1)
+  if (p.pull) { const a = pullAim(e.clientX - p.x, e.clientY - p.y); ptr = null; aim = null; if (a.p > .04) { ball.z = 0; shoot(a.p, a.a) } else hint(); return }
   ptr = null
-  const end = p.s.at(-1); let i = p.s.length - 1; while (i > 0 && end[2] - p.s[i - 1][2] < 110) i--
-  // begin van de veeg: laagste punt binnen het venster
-  let st = p.s[i]; for (let j = i; j < p.s.length; j++) if (p.s[j][1] > st[1]) st = p.s[j]
-  const dy = st[1] - end[1], dx = end[0] - st[0], t = Math.max(12, end[2] - st[2]) / 1000
-  if (dy < 26) { if (phase === 'klaar') $('hint').textContent = 'Veeg sneller omhoog, of trek de bal naar achteren'; return }
-  shoot(flickPower(dy / t / Math.min(innerHeight, 900)), Math.atan2(dx, dy) / RAD * .25)
+  // stilgehouden voor het loslaten = niet gooien, alleen verplaatsen
+  if (e.timeStamp - last[2] > 80) return hint()
+  if (e.clientX !== last[0] || e.clientY !== last[1]) p.s.push([e.clientX, e.clientY, e.timeStamp])
+  const f = flick(p.s)
+  if (f.p > 0) return release(f)
+  hint(); if (p.y - e.clientY > 16) $('hint').textContent = 'Iets sneller omhoog vegen'
 })
-stageEl.addEventListener('pointercancel', () => { ptr = null; aim = null; gauge(0); hint() })
+stageEl.addEventListener('pointercancel', e => { if (ptr && ptr.id === e.pointerId) { ptr = null; aim = null; hint() } })
+/* de bal volgt je vinger en rolt daarbij echt mee */
+const _q = new T3.Quaternion(), _q2 = new T3.Quaternion(), _ax = V3(0, 0, 0)
+function holdTick(dt) {
+  const tx = ptr ? ptr.tx : ball.x, tz = ptr ? ptr.tz : 0, k = 1 - Math.exp(-dt * (ptr ? 48 : 12))
+  const dx = (tx - ball.x) * k, dz = (tz - ball.z) * k, l = Math.hypot(dx, dz)
+  if (l < 1e-5) return
+  ball.x += dx; ball.z += dz
+  _q.setFromAxisAngle(_ax.set(dz / l, 0, -dx / l), l / R).multiply(_q2.fromArray(ball.q)); _q.toArray(ball.q)
+  renderer.shadowMap.needsUpdate = true
+}
 
 /* toetsenbord: ← → richten, spatie vasthouden voor kracht */
 const keys = {}; let kA = 0, kP = null, kT = 0
 addEventListener('keydown', e => {
   if (e.key === 'Escape') { if (view && view !== 'einde') { view === 'home' ? resume() : open('home') } else if (!view) open('home'); return }
   if (view || !['ArrowLeft', 'ArrowRight', ' '].includes(e.key) || e.target.closest?.('button')) return
-  e.preventDefault(); audioOn(); keys[e.key] = 1; if (e.key === ' ' && kP === null && phase === 'klaar' && !e.repeat) { kP = 0; kT = 0 }
+  e.preventDefault(); audioOn(); keys[e.key] = 1; if (e.key === ' ' && kP === null && !ptr && phase === 'klaar' && !e.repeat) { kP = 0; kT = 0 }
 })
 addEventListener('keyup', e => { delete keys[e.key]; if (e.key === ' ' && kP !== null) { const p = kP; kP = null; if (phase === 'klaar' && !view) shoot(p, kA) } })
 addEventListener('blur', () => { for (const k in keys) delete keys[k]; kP = null })
 function keysTick(dt) {
-  if (phase !== 'klaar') return
+  if (phase !== 'klaar' || ptr) return
   const d = (keys.ArrowRight ? 1 : 0) - (keys.ArrowLeft ? 1 : 0); if (d) kA = clamp(kA + d * dt * 5, -9, 9)
   if (kP !== null) { kT += dt; kP = .5 - .5 * Math.cos(kT * 2.1); gauge(kP) }
   if (d || kP !== null) { aim = { p: Math.max(.25, kP || 0), a: kA } }
@@ -5459,28 +5516,29 @@ const knob = (id, icon, label) => `<button class="knob" id="${id}" aria-label="$
 function chip() { $('tix').textContent = S.tickets }
 function gauge(p) { $('gb').style.width = `calc(${p * 100}% - ${p * 6}px)`; const u = $('gu'); if (lastPower !== null) { u.style.opacity = 1; u.style.left = `calc(3px + ${lastPower * 100}% - ${lastPower * 6}px)` } }
 function hint() {
-  $('hint').textContent = !g ? '' : phase === 'klaar' ? (g.n === 0 ? 'Veeg omhoog, of trek de bal terug' : g.row >= 2 ? `${g.row} op rij! Gooi bal ${g.n + 1}` : `Gooi bal ${g.n + 1} van 9`) : phase === 'rolt' ? `Kracht ${Math.round((lastPower || 0) * 100)}%` : ''
+  $('hint').textContent = !g ? '' : phase === 'klaar' ? (g.n === 0 ? 'Veeg de bal omhoog: sneller is harder' : g.row >= 2 ? `${g.row} op rij! Gooi bal ${g.n + 1}` : `Gooi bal ${g.n + 1} van 9`) : phase === 'rolt' ? throwText(lastPower || 0, lastAngle) : ''
   if (phase === 'klaar') gauge(0)
 }
 function resume() { view = ''; $('panel').hidden = true; $('hud').hidden = false; if (!active) newRound(); hint(); stageEl.focus({ preventScroll: true }) }
 let thumbs = {}, statLane = null
 function open(v) {
   view = v; ptr = null; aim = null; $('hud').hidden = true; const P = $('panel'); P.hidden = false; const old = P.querySelector('.bd')?.scrollTop, same = P.dataset.v === v
-  P.innerHTML = `<div class="box" role="dialog" aria-label="Menu"><div class="in">${VIEWS[v]()}</div></div>`; P.dataset.v = v
+  P.innerHTML = `<div class="box${TABS.some(t => t[0] === v) ? ' tall' : ''}" role="dialog" aria-label="Menu"><div class="in">${VIEWS[v]()}</div></div>`; P.dataset.v = v
   if (same && old) P.querySelector('.bd').scrollTop = old
   P.querySelectorAll('[data-lane]').forEach(c => { const q = c.querySelector('canvas'); if (q) mini(LANES.find(l => l.id === c.dataset.lane), q) })
 }
-const close = v => v === 'home' ? '' : `<div class="wm">${knob('x', 'x', 'Terug')}</div>`
+const TABS = [['banen', 'Banen'], ['ballen', 'Ballen'], ['missies', 'Missies'], ['top', 'Top 10']]
+const head = v => `<div class="hd tabs"><nav>${TABS.map(([id, n]) => `<button data-go="${id}" class="${id === v ? 'on' : ''}"${id === v ? ' aria-current="page"' : ''}>${n}</button>`).join('')}</nav><button class="x" id="x" aria-label="Terug"><svg viewBox="0 0 24 24">${ICON.x}</svg></button></div>`
 const VIEWS = {
-  home: () => `<div class="hd"><h1 style="font-size:46px">Skee Roll</h1><p>${L.name} · record ${dbOf(L.id).best}</p></div>
+  home: () => `<div class="hd"><h1 class="logo">Skee Roll</h1><p>${L.name} · record ${dbOf(L.id).best}</p></div>
     <div class="ft"><button class="btn big" data-go="play">${active && g && g.n ? 'Verder spelen' : 'Spelen'}</button>
     <div class="two"><button class="btn alt" data-go="banen">Banen</button><button class="btn alt" data-go="ballen">Ballen</button><button class="btn alt" data-go="missies">Missies</button><button class="btn alt" data-go="top">Top 10</button></div>
     ${saveOK ? '' : '<p class="note">Opslaan lukt niet in deze browser: je tickets blijven niet bewaard.</p>'}</div>`,
-  banen: () => `<div class="hd"><h1>Banen</h1><p>${tk(S.tickets)}</p>${close()}</div><div class="bd"><div class="grid">${LANES.map(l => { const own = S.lanes.includes(l.id), sel = S.lane === l.id; return `<button class="card ${sel ? 'sel' : ''} ${own ? '' : 'lock'}" data-lane="${l.id}"><canvas width="156" height="224"></canvas><h2>${l.name}</h2><p>${l.info}</p>${tag(own, sel, l.cost)}</button>` }).join('')}</div></div>`,
-  ballen: () => `<div class="hd"><h1>Ballen</h1><p>${tk(S.tickets)}</p>${close()}</div><div class="bd"><div class="grid">${BALLS.map(b => { const own = S.balls.includes(b.id), sel = S.ball === b.id, st = (n, w) => `${n}<i style="--w:${clamp(w * 100, 6, 100)}%"></i>`; return `<button class="card ball ${sel ? 'sel' : ''} ${own ? '' : 'lock'}" data-ball="${b.id}"><img src="${thumbs[b.id]}" alt=""><h2>${b.name}</h2><p>${b.info}</p><div class="st">${st('Stuiter', b.e / 1.55)}${st('Grip', b.mu / 1.5)}${st('Gewicht', b.m / 2.4)}<span>Tickets</span><b>×${String(b.tix).replace('.', ',')}</b></div>${tag(own, sel, b.cost)}</button>` }).join('')}</div></div>`,
-  missies: () => `<div class="hd"><h1>Missies</h1><p>Haal je een missie, dan krijg je meteen een nieuwe.</p>${close()}</div><div class="bd">${S.mis.map(m => `<div class="mis"><div><b>${mText(m)}</b>${tk('+' + mPay(m))}</div><div class="bar"><i style="width:${Math.min(100, m.n / mGoal(m) * 100)}%"></i></div><small>${Math.min(m.n, mGoal(m))} van ${mGoal(m)}</small></div>`).join('')}
-    <div class="mis"><b style="color:#fff6d8">Zo verdien je tickets</b><p style="margin:6px 0 0;font-size:14px">1 ticket per 10 punten. Extra: het knipperende bonusgat (+5), scoren via de zijwand (+3), 20 of hoger op rij (tot +6) en elke bumper (+1). Sommige ballen leveren meer op.</p></div></div>`,
-  top: () => { const l = statLane || L.id, d = dbOf(l); return `<div class="hd"><h1>Top 10</h1>${close()}</div><div class="bd"><div class="pick">${LANES.filter(q => S.lanes.includes(q.id)).map(q => `<button data-stat="${q.id}" class="${q.id === l ? 'on' : ''}">${q.name}</button>`).join('')}</div>
+  banen: () => `${head('banen')}<div class="bd"><div class="grid">${LANES.map(l => { const own = S.lanes.includes(l.id), sel = S.lane === l.id; return `<button class="card ${sel ? 'sel' : ''} ${own ? '' : 'lock'}" data-lane="${l.id}"><canvas width="156" height="224"></canvas><h2>${l.name}</h2><p>${l.info}</p>${tag(own, sel, l.cost)}</button>` }).join('')}</div></div>`,
+  ballen: () => `${head('ballen')}<div class="bd"><div class="list">${BALLS.map(b => { const own = S.balls.includes(b.id), sel = S.ball === b.id, st = (n, w) => `<span>${n}<i style="--w:${clamp(w * 100, 6, 100)}%"></i></span>`; return `<button class="card ball ${sel ? 'sel' : ''} ${own ? '' : 'lock'}" data-ball="${b.id}"><img src="${thumbs[b.id]}" alt=""><div class="tx"><h2>${b.name}</h2><p>${b.info}</p><div class="st">${st('Stuiter', b.e / 1.55)}${st('Grip', b.mu / 1.5)}${st('Gewicht', b.m / 2.4)}</div></div><div class="act">${tag(own, sel, b.cost)}<small>tickets ×${String(b.tix).replace('.', ',')}</small></div></button>` }).join('')}</div></div>`,
+  missies: () => `${head('missies')}<div class="bd">${S.mis.map(m => `<div class="mis"><div><b>${mText(m)}</b>${tk('+' + mPay(m))}</div><div class="bar"><i style="width:${Math.min(100, m.n / mGoal(m) * 100)}%"></i></div><small>${Math.min(m.n, mGoal(m))} van ${mGoal(m)}</small></div>`).join('')}
+    <div class="mis"><b>Zo verdien je tickets</b><p style="margin:6px 0 0;font-size:14px">1 ticket per 10 punten. Extra: het knipperende bonusgat (+5), scoren via de zijwand (+3), 20 of hoger op rij (tot +6) en elke bumper (+1). Sommige ballen leveren meer op.</p></div></div>`,
+  top: () => { const l = statLane || L.id, d = dbOf(l); return `${head('top')}<div class="bd"><div class="pick">${LANES.filter(q => S.lanes.includes(q.id)).map(q => `<button data-stat="${q.id}" class="${q.id === l ? 'on' : ''}">${q.name}</button>`).join('')}</div>
     <div class="kv"><div><b>${d.rounds}</b>rondes</div><div><b>${Math.round(d.sum / (d.rounds || 1))}</b>gemiddeld</div><div><b>${Math.round(100 * d.hits / (9 * d.rounds || 1))}%</b>raak</div><div><b>${d.best}</b>record</div></div>
     ${d.list.length ? `<table><tr><th>#</th><th>Datum</th><th>Raak</th><th>Score</th></tr>${d.list.map((r, i) => `<tr><td>${i + 1}</td><td>${esc(r.date)}</td><td>${+r.hits}/9</td><td>${+r.score}</td></tr>`).join('')}</table>` : '<p class="note" style="padding:24px 0">Nog geen scores op deze baan. Speel je eerste ronde!</p>'}</div>` },
   einde: () => { const s = g.sum, row = (a, b) => b ? `<div><span>${a}</span><b>+${b}</b></div>` : ''; const nx = [...LANES.filter(l => !S.lanes.includes(l.id)).map(l => ['banen', l.name, l.cost]), ...BALLS.filter(b => !S.balls.includes(b.id)).map(b => ['ballen', b.name, b.cost])].sort((a, b) => a[2] - b[2])[0]
