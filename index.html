@@ -3962,6 +3962,11 @@ void main() {
 
 			vec4 texel = texture2D( tDiffuse, vUv );
 
+			/* Skee Roll: ongeldige pixels (NaN/oneindig) niet over het hele beeld laten uitsmeren */
+			uvec4 bits = floatBitsToUint( texel ) & uvec4( 0x7f800000u );
+			if ( any( equal( bits, uvec4( 0x7f800000u ) ) ) ) texel = vec4( 0.0, 0.0, 0.0, 1.0 );
+			texel = clamp( texel, 0.0, 20.0 );
+
 			float v = luminance( texel.xyz );
 
 			vec4 outputColor = vec4( defaultColor.rgb, defaultOpacity );
@@ -4509,7 +4514,7 @@ const gloed = (o, c, r, k, binnen, h = .012) => mesh(new T3.PlaneGeometry((r + 1
 /* draaikolk voor poorten en zwarte gaten */
 const kolkMat = (a, b, R0, dir, armen) => new T3.ShaderMaterial({ ...ADD, uniforms: { t: { value: 0 }, a: { value: kleur(a) }, b: { value: kleur(b) }, R: { value: R0 }, s: { value: dir }, n: { value: armen } },
   vertexShader: 'varying vec2 p;void main(){p=position.xy;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
-  fragmentShader: 'varying vec2 p;uniform float t,R,s,n;uniform vec3 a,b;void main(){float q=length(p)/R;if(q>1.)discard;float h=atan(p.y,p.x);float w=sin(h*n+s*(log(q+.06)*6.+t*4.))*.5+.5;float m=smoothstep(1.,.75,q);gl_FragColor=vec4((mix(a,b,q)*(pow(w,3.)*1.5+.12)+a*.5*smoothstep(.55,.0,q))*m,1.);}' })
+  fragmentShader: 'varying vec2 p;uniform float t,R,s,n;uniform vec3 a,b;void main(){float q=length(p)/R;if(q>1.)discard;float h=atan(p.y,p.x);float w=sin(h*n+s*(log(q+.06)*6.+t*4.))*.5+.5;float m=smoothstep(1.,.75,q);gl_FragColor=vec4((mix(a,b,q)*(w*w*w*1.5+.12)+a*.5*smoothstep(.55,.0,q))*m,1.);}' })
 /* oppervlak met echte gaten erin: alles binnen de cirkels wordt niet getekend */
 function gaten(mat, lijst) {
   const v = Array.from({ length: 16 }, () => new T3.Vector3(0, 0, -1)); lijst.forEach((h, i) => v[i].set(...h)); mat.userData.g = v
@@ -4730,7 +4735,7 @@ function balWeg(b) { const V = balV.get(b); if (!V) return; scene.remove(V.m, V.
 const NP = 44, linten = [], NV = 320, vonken = []; let vonkG, vonkP, vonkK, flitsen = [], mikS = [], ringF = []
 function effectBouw() {
   for (let i = 0; i < 8; i++) { const g = new T3.BufferGeometry(), ix = []; g.setAttribute('position', new T3.BufferAttribute(new Float32Array(NP * 6), 3)); const uv = new Float32Array(NP * 4); for (let j = 0; j < NP; j++) { uv.set([j / (NP - 1), 0, j / (NP - 1), 1], j * 4); if (j < NP - 1) ix.push(j * 2, j * 2 + 1, j * 2 + 3, j * 2, j * 2 + 3, j * 2 + 2) } g.setAttribute('uv', new T3.BufferAttribute(uv, 2)); g.setIndex(ix)
-    const m = mesh(g, new T3.ShaderMaterial({ ...ADD, side: T3.DoubleSide, uniforms: { c: { value: kleur('#f33') }, k: { value: 1 }, reg: { value: 0 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u;uniform vec3 c;uniform float k,reg;void main(){float y=abs(u.y-.5)*2.;float f=pow(1.-u.x,1.35);vec3 q=c;if(reg>.5){q=clamp(abs(mod(u.y*5.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.);}float rand=exp(-pow((y-.62)*6.5,2.));float vul=smoothstep(1.,.55,y);gl_FragColor=vec4((q*(vul*1.15+rand*2.1)+vec3(1.,.82,.7)*rand*.35*(reg>.5?0.:1.))*f*k,1.);}' }), scene); m.frustumCulled = false; m.visible = false; m.renderOrder = 6; linten.push({ m, p: [], vrij: true }) }
+    const m = mesh(g, new T3.ShaderMaterial({ ...ADD, side: T3.DoubleSide, uniforms: { c: { value: kleur('#f33') }, k: { value: 1 }, reg: { value: 0 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying vec2 u;uniform vec3 c;uniform float k,reg;void main(){float y=abs(u.y-.5)*2.;float f=pow(clamp(1.-u.x,0.,1.),1.35);vec3 q=c;if(reg>.5){q=clamp(abs(mod(u.y*5.+vec3(0.,4.,2.),6.)-3.)-1.,0.,1.);}float ry=(y-.62)*6.5,rand=exp(-ry*ry);float vul=smoothstep(1.,.55,y);gl_FragColor=vec4((q*(vul*1.15+rand*2.1)+vec3(1.,.82,.7)*rand*.35*(reg>.5?0.:1.))*f*k,1.);}' }), scene); m.frustumCulled = false; m.visible = false; m.renderOrder = 6; linten.push({ m, p: [], vrij: true }) }
   const g = new T3.BufferGeometry(), ix = []; vonkP = new Float32Array(NV * 12); vonkK = new Float32Array(NV * 12); for (let j = 0; j < NV; j++) ix.push(j * 4, j * 4 + 1, j * 4 + 3, j * 4, j * 4 + 3, j * 4 + 2); g.setAttribute('position', new T3.BufferAttribute(vonkP, 3)); g.setAttribute('color', new T3.BufferAttribute(vonkK, 3)); g.setIndex(ix); vonkG = mesh(g, MB('#fff', { ...ADD, vertexColors: true, side: T3.DoubleSide }), scene); vonkG.frustumCulled = false; vonkG.renderOrder = 7
   for (let i = 0; i < 14; i++) { const m = mesh(new T3.PlaneGeometry(1, 1), MB('#fff', { ...ADD, map: licht.vlek, depthTest: false }), scene); m.visible = false; m.renderOrder = 8; flitsen.push(m) }
   const mg = new T3.CircleGeometry(1, 20); mg.rotateX(-Math.PI / 2); for (let i = 0; i < 12; i++) { const m = mesh(mg, MB(new T3.Color(1, 1.9, 2.3), { transparent: true }), scene); m.visible = false; m.renderOrder = 4; mikS.push(m) }
